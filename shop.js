@@ -126,3 +126,7 @@ async function auth(d){const all=get('rbAccounts',{}),h=await hash(d.phone+d.pw)
  else if(!a||a.h!=h)return say('Number ya password galat hai, ya account nahi bana.');
  set('rbUser',{name:all[d.phone].name,phone:d.phone});location=cart().length?'checkout.html':'index.html'}
 document.addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.tab;if(t){tab=t;render()}});
+
+// koi bhi link ya form naye tab me nahi khulega
+['click','auxclick','submit'].forEach(t=>addEventListener(t,e=>{const a=e.target.closest?.('a[target],area[target],form[target]');if(a)a.removeAttribute('target')},true));
+window.open=u=>{if(u)location.href=u;return null};
